@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Decor — AI Connect demo by Syed Daim</title>
+<meta name="description" content="A home-decor catalogue with an AI Connect chat that searches the catalogue and answers on the visitor's own AI account. Built by Syed Daim.">
+<style>
+  :root { --ink:#22301f; --muted:#5c6b58; --bg:#f6f3ec; --card:#fffdf8; --accent:#7a5c2e; --line:#e3dcc9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Georgia,'Times New Roman',serif; background:var(--bg); color:var(--ink); }
+  header { padding:56px 24px 24px; text-align:center; }
+  header h1 { margin:0 0 8px; font-size:44px; letter-spacing:.5px; }
+  header p { margin:0 auto; max-width:640px; color:var(--muted); font-size:18px; line-height:1.5; }
+  .badge { display:inline-block; margin-top:18px; padding:8px 16px; border:1px solid var(--accent); border-radius:999px; color:var(--accent); font-size:14px; }
+  main { max-width:1080px; margin:0 auto; padding:24px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; }
+  .card .cat { font-size:12px; text-transform:uppercase; letter-spacing:1.5px; color:var(--accent); }
+  .card h3 { margin:8px 0 6px; font-size:20px; }
+  .card p { margin:0 0 12px; color:var(--muted); line-height:1.45; font-size:15px; }
+  .card .row { display:flex; justify-content:space-between; align-items:center; }
+  .price { font-size:18px; font-weight:bold; }
+  .stock { font-size:13px; color:var(--muted); }
+  .how { margin:40px 0 8px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px; }
+  .how h2 { margin:0 0 10px; font-size:24px; }
+  .how p, .how li { color:var(--muted); line-height:1.6; font-size:16px; }
+  footer { text-align:center; padding:28px 24px 90px; color:var(--muted); font-size:15px; }
+  footer a { color:var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Atelier Decor</h1>
+  <p>A small home-decor catalogue with an AI assistant in the corner. Ask it for a lamp under $120, a gift for a plant lover, or what pairs with the oak side table — it searches this catalogue before it answers.</p>
+  <span class="badge">AI chat powered by TensorPass AI Connect — answers run on your own AI account</span>
+</header>
+
+<main>
+  <section class="grid" id="catalogue"></section>
+
+  <section class="how">
+    <h2>How this demo works</h2>
+    <p>This is a static page — no backend, no API key held by the site. The chat is the
+    <a href="https://github.com/tensorpass/aiconnect">AI Connect</a> Web Component
+    (<code>&lt;aiconnect-chat&gt;</code>), and the catalogue is exposed to the visitor's model
+    through the element's <code>tools</code> property:</p>
+    <ul>
+      <li><code>search_catalogue(query, max_price_usd)</code> — finds products by name, category or keyword, optionally under a price.</li>
+      <li><code>get_product(name)</code> — returns full details and stock for one product.</li>
+    </ul>
+    <p>The model calls these tools from the page, reads the results, and answers in plain
+    language — the same pattern a WordPress or Shopify store would use with its real
+    catalogue behind an MCP server.</p>
+  </section>
+</main>
+
+<footer>
+  Built by <strong>Syed Daim</strong> — WordPress &amp; Shopify developer ·
+  <a href="https://portfolio.itsgreensolution.com">portfolio.itsgreensolution.com</a> ·
+  <a href="https://github.com/Syed1357">github.com/Syed1357</a>
+</footer>
+
+<aiconnect-chat variant="popup" credit
+  system="You are the shopping assistant for Atelier Decor, a home-decor store. Always search the catalogue with search_catalogue before recommending anything, and use get_product for details or stock questions. Recommend only products the tools return, mention prices in USD, and say plainly when nothing matches. Keep answers short and helpful."
+  tool-labels='{"search_catalogue": "Searching the catalogue", "get_product": "Checking the product"}'></aiconnect-chat>
+
+<script>
+  const PRODUCTS = [
+    { name: 'Brass Arc Floor Lamp', category: 'Lighting', price_usd: 189, stock: 7,
+      description: 'Arched brass floor lamp with a linen shade, warm dimmable light for reading corners.' },
+    { name: 'Ceramic Table Lamp', category: 'Lighting', price_usd: 84, stock: 14,
+      description: 'Hand-glazed ceramic table lamp in sage green, fabric shade, bedside friendly.' },
+    { name: 'Oak Side Table', category: 'Furniture', price_usd: 229, stock: 5,
+      description: 'Solid oak side table with a lower shelf, matte oil finish, pairs with linen sofas.' },
+    { name: 'Linen Two-Seat Sofa', category: 'Furniture', price_usd: 899, stock: 3,
+      description: 'Two-seat sofa in washed natural linen with feather-blend cushions.' },
+    { name: 'Wool Area Rug 160x230', category: 'Textiles', price_usd: 349, stock: 6,
+      description: 'Hand-loomed wool rug in ivory and clay stripes, soft underfoot, pet friendly.' },
+    { name: 'Cotton Throw Blanket', category: 'Textiles', price_usd: 59, stock: 22,
+      description: 'Chunky cotton throw in terracotta, generous 130x180 cm, machine washable.' },
+    { name: 'Stoneware Dinner Set 12pc', category: 'Kitchen', price_usd: 129, stock: 11,
+      description: 'Twelve-piece stoneware dinner set, speckled cream glaze, dishwasher safe.' },
+    { name: 'Walnut Serving Board', category: 'Kitchen', price_usd: 46, stock: 18,
+      description: 'American walnut serving board with a leather hanging loop, food-safe oil finish.' },
+    { name: 'Terracotta Planter Trio', category: 'Plants', price_usd: 38, stock: 26,
+      description: 'Set of three terracotta planters with drainage trays, sized for herbs and succulents.' },
+    { name: 'Olive Tree in Basket', category: 'Plants', price_usd: 119, stock: 4,
+      description: 'Potted olive tree, about 90 cm tall, in a woven seagrass basket. A classic housewarming gift.' },
+    { name: 'Arched Wall Mirror', category: 'Decor', price_usd: 159, stock: 8,
+      description: 'Arched mirror with a thin black metal frame, 60x90 cm, makes small rooms feel bigger.' },
+    { name: 'Scented Candle — Cedar & Fig', category: 'Decor', price_usd: 24, stock: 40,
+      description: 'Soy candle with cedarwood and fig, 45-hour burn, reusable amber glass jar.' }
+  ];
+
+  document.getElementById('catalogue').innerHTML = PRODUCTS.map(p => `
+    <article class="card">
+      <div class="cat">${p.category}</div>
+      <h3>${p.name}</h3>
+      <p>${p.description}</p>
+      <div class="row"><span class="price">$${p.price_usd}</span><span class="stock">${p.stock} in stock</span></div>
+    </article>`).join('');
+
+  document.querySelector('aiconnect-chat').tools = {
+    async listTools() {
+      return [
+        {
+          name: 'search_catalogue',
+          description: 'Search the Atelier Decor catalogue by keyword (name, category or description words), optionally only products at or under a maximum price in USD. Returns matching products with price and stock.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              query: { type: 'string', description: 'Words to search for, e.g. "lamp", "gift for plant lover", "rug"' },
+              max_price_usd: { type: 'number', description: 'Optional maximum price in USD' }
+            },
+            required: ['query']
+          }
+        },
+        {
+          name: 'get_product',
+          description: 'Get full details and current stock for one product by its exact name.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              name: { type: 'string', description: 'Exact product name from the catalogue' }
+            },
+            required: ['name']
+          }
+        }
+      ];
+    },
+    async callTool(name, args) {
+      if (name === 'search_catalogue') {
+        const words = String(args.query || '').toLowerCase().split(/\s+/).filter(Boolean);
+        const max = typeof args.max_price_usd === 'number' ? args.max_price_usd : Infinity;
+        const scored = PRODUCTS
+          .filter(p => p.price_usd <= max)
+          .map(p => {
+            const hay = `${p.name} ${p.category} ${p.description}`.toLowerCase();
+            return { p, score: words.filter(w => hay.includes(w)).length };
+          })
+          .filter(x => x.score > 0)
+          .sort((a, b) => b.score - a.score)
+          .map(x => x.p);
+        return JSON.stringify(scored.length ? scored : { matches: 0, note: 'No product matches that search.' });
+      }
+      if (name === 'get_product') {
+        const found = PRODUCTS.find(p => p.name.toLowerCase() === String(args.name || '').toLowerCase());
+        return JSON.stringify(found || { error: 'No product with that exact name. Use search_catalogue first.' });
+      }
+      throw new Error(`Unknown tool ${name}`);
+    }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js" defer></script>
+</body>
+</html>
