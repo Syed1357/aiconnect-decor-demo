@@ -44,3 +44,16 @@ This demo ships without a TensorPass site key, so visitors answer through AI
 Wallet or an OpenRouter sign-in. Adding `data-site-key="tpk_..."` to the script
 tag (created at plan.tensorpass.app/sites) would also turn on free answers for
 visitors with neither.
+
+## Update — 24 Dec 2026
+
+The demo is now a complete store page: hero, category filters, live search, price
+sorting, product photos, stock indicators, a working cart drawer, and "Ask AI"
+buttons. The assistant gained a third tool, `list_categories()`, beside
+`search_catalogue` and `get_product`.
+
+Note on free answers: without a TensorPass site key, visitors chat by connecting
+their own AI account (AI Wallet, TensorPass app, or OpenRouter). Adding a site key
+(`data-site-key="tpk_..."` on the script tag, created at
+https://plan.tensorpass.app/sites) would also give visitors with no AI account
+3 free answers per 24 hours.
